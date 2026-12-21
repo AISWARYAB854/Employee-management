@@ -1,0 +1,5 @@
+@extends('layout')
+@section('content')
+<h1>Departments</h1><form class="card actions" method="POST" action="{{ route('departments.store') }}">@csrf<label>New department<input name="name" maxlength="150" value="{{ old('name') }}" required></label><button>Add department</button></form>
+<div class="table-wrap"><table><thead><tr><th>Department</th><th>Employees</th><th>Delete</th></tr></thead><tbody>@forelse($departments as $department)<tr><td><form class="actions" method="POST" action="{{ route('departments.update',$department) }}">@csrf @method('PUT')<input aria-label="Department name" name="name" maxlength="150" value="{{ $department->name }}" required><button>Save</button></form></td><td>{{ $department->employees_count }}</td><td><form method="POST" action="{{ route('departments.destroy',$department) }}" onsubmit="return confirm('Delete this department?')">@csrf @method('DELETE')<button class="danger" @disabled($department->employees_count > 0)>Delete</button></form></td></tr>@empty<tr><td colspan="3">No departments yet.</td></tr>@endforelse</tbody></table></div>@include('pagination',['paginator'=>$departments])
+@endsection
